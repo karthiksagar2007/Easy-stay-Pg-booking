@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Facilities</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d1117; --slate: #3d4a5c; --mist: #f2f4f8;
+  --sage: #4a7c6f; --sage-light: #6ba898; --gold: #d4a853;
+  --coral: #e8674a; --white: #fff; --border: #e2e6ef;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--mist); color:var(--ink); }
+
+header {
+  background:var(--white); padding:0 5%; height:66px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 1px 0 var(--border),0 2px 12px rgba(0,0,0,0.04);
+  position:sticky; top:0; z-index:100;
+}
+.logo { font-family:'Playfair Display',serif; font-size:1.55rem; color:var(--ink); text-decoration:none; }
+.logo span { color:var(--sage); }
+nav a { padding:7px 14px; border-radius:8px; text-decoration:none; font-size:0.88rem; font-weight:500; color:var(--slate); transition:0.2s; }
+nav a:hover, nav a.active { background:var(--mist); color:var(--ink); }
+
+.hero {
+  background:linear-gradient(140deg,#1a2f2b 0%,#2d5a4f 50%,#3a6b5c 100%);
+  padding:72px 5%; text-align:center; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(212,168,83,0.15) 0%,transparent 60%);
+}
+.hero-content { position:relative; z-index:1; }
+.hero-eyebrow {
+  display:inline-block; background:rgba(212,168,83,0.15);
+  border:1px solid rgba(212,168,83,0.3); color:var(--gold);
+  font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+  padding:5px 14px; border-radius:50px; margin-bottom:20px;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:3rem; color:var(--white); line-height:1.15; margin-bottom:14px; }
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero p { color:rgba(255,255,255,0.65); font-size:1.05rem; max-width:520px; margin:0 auto; }
+
+.container { max-width:1180px; margin:0 auto; padding:64px 24px; }
+
+.section-label {
+  font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--sage); margin-bottom:32px; display:flex; align-items:center; gap:8px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.facilities-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+
+.fcard {
+  background:var(--white); border:1px solid var(--border); border-radius:16px;
+  padding:32px 28px; transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  position:relative; overflow:hidden;
+}
+.fcard::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--sage),var(--sage-light)); opacity:0; transition:opacity 0.25s;
+}
+.fcard:hover { transform:translateY(-5px); box-shadow:var(--shadow-hover); border-color:var(--sage-light); }
+.fcard:hover::before { opacity:1; }
+
+.fcard-icon {
+  width:60px; height:60px; background:var(--mist); border-radius:16px;
+  display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin-bottom:18px;
+}
+.fcard h3 { font-size:1.1rem; font-weight:600; color:var(--ink); margin-bottom:8px; }
+.fcard p { font-size:0.88rem; color:var(--slate); line-height:1.6; opacity:0.8; }
+
+.highlight-strip {
+  background:linear-gradient(135deg,var(--sage),#2d5a4f);
+  border-radius:20px; padding:52px 48px; margin-top:64px;
+  display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+}
+.highlight-strip h2 { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--white); margin-bottom:12px; }
+.highlight-strip h2 em { font-style:italic; color:var(--gold); }
+.highlight-strip p { color:rgba(255,255,255,0.7); line-height:1.7; }
+.highlight-cta {
+  padding:14px 32px; background:var(--gold); border:none; border-radius:10px;
+  color:var(--ink); font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700;
+  cursor:pointer; margin-top:24px; transition:0.2s; display:inline-block; text-decoration:none;
+}
+.highlight-cta:hover { background:#b88a35; }
+
+.perks { display:flex; flex-direction:column; gap:16px; }
+.perk { display:flex; align-items:center; gap:12px; color:rgba(255,255,255,0.85); font-size:0.92rem; }
+.perk-dot { width:8px; height:8px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+footer { text-align:center; padding:32px; background:var(--ink); color:rgba(255,255,255,0.35); font-size:0.8rem; margin-top:0; }
+
+@media(max-width:768px) {
+  .highlight-strip { grid-template-columns:1fr; padding:36px 24px; }
+  .hero h1 { font-size:2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="blackbox.html">Easy<span>Stay</span></a>
+  <nav>
+    <a href="blackbox.html">Home</a>
+    <a href="facility.html" class="active">Facilities</a>
+    <a href="support.html">Support</a>
+    <a href="logout.html" style="color:var(--coral)">Logout</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Premium Amenities</span>
+    <h1>Living made <em>effortless</em></h1>
+    <p>Everything you need for a comfortable stay — included in your monthly rent.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section-label">What's included</div>
+
+  <div class="facilities-grid">
+    <div class="fcard">
+      <div class="fcard-icon">📶</div>
+      <h3>High-Speed WiFi</h3>
+      <p>Dedicated 100 Mbps fiber connection. Separate SSID for work and entertainment. Zero throttling.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">🍛</div>
+      <h3>Home-Cooked Meals</h3>
+      <p>Fresh breakfast, lunch, and dinner prepared by in-house cooks. Vegetarian & non-veg options daily.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">👕</div>
+      <h3>Laundry Service</h3>
+      <p>Fully automated washing machines with dryers. Complimentary detergent. Weekly ironing included.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">🚗</div>
+      <h3>Secure Parking</h3>
+      <p>Covered parking for bikes and cars. CCTV monitored 24/7. No extra charge for two-wheelers.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">🧹</div>
+      <h3>Daily Housekeeping</h3>
+      <p>Professional daily room cleaning and common area maintenance. Weekly deep-clean included.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">🔐</div>
+      <h3>24×7 Security</h3>
+      <p>Biometric entry, CCTV surveillance, on-site guard. Visitor log maintained round the clock.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">⚡</div>
+      <h3>Power Backup</h3>
+      <p>Generator backup for all rooms and common areas. No disruption during power cuts.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">🚰</div>
+      <h3>24/7 Water Supply</h3>
+      <p>RO-purified drinking water. Geyser in every bathroom. Overhead tank with borewell backup.</p>
+    </div>
+    <div class="fcard">
+      <div class="fcard-icon">📺</div>
+      <h3>Common Lounge</h3>
+      <p>Fully furnished common room with TV, board games, and a mini library. Chill after long workdays.</p>
+    </div>
+  </div>
+
+  <div class="highlight-strip">
+    <div>
+      <h2>Move in <em>today</em>,<br>we handle the rest.</h2>
+      <p>From your first day to your last, EasyStay ensures you feel at home. No deposits headaches, no hidden costs.</p>
+      <a href="blackbox.html" class="highlight-cta">Book Your PG Now →</a>
+    </div>
+    <div class="perks">
+      <div class="perk"><div class="perk-dot"></div> Zero brokerage, zero hidden costs</div>
+      <div class="perk"><div class="perk-dot"></div> Flexible lock-in — cancel anytime</div>
+      <div class="perk"><div class="perk-dot"></div> Dedicated resident manager on-call</div>
+      <div class="perk"><div class="perk-dot"></div> Move-in ready, fully furnished rooms</div>
+      <div class="perk"><div class="perk-dot"></div> Digital rent receipts for IT filing</div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 EasyStay Bangalore. Comfortable living, effortlessly.</footer>
+</body>
+</html>

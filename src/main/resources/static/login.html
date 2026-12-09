@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f1a;
+  --slate: #3d3d5c;
+  --mist: #f0eff8;
+  --coral: #e8674a;
+  --coral-dark: #c84e34;
+  --sage: #4a7c6f;
+  --gold: #d4a853;
+  --white: #ffffff;
+  --border: #e0dff0;
+  --error: #e05252;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(74,124,111,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 85% 80%, rgba(232,103,74,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(212,168,83,0.08) 0%, transparent 70%);
+  animation: bgShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  width: 900px;
+  max-width: 98vw;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  animation: wrapperIn 0.8s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes wrapperIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Left Panel — Brand */
+.brand-panel {
+  background: linear-gradient(145deg, var(--sage) 0%, #2d5a4f 60%, #1a3530 100%);
+  padding: 60px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(212,168,83,0.12);
+}
+
+.brand-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+
+.brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.brand-logo span { color: var(--gold); }
+
+.brand-tagline {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-tagline h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.brand-tagline p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.brand-features {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 16px;
+  border-radius: 50px;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.85rem;
+  backdrop-filter: blur(4px);
+}
+
+.feature-pill span:first-child { font-size: 1.1rem; }
+
+/* Right Panel — Form */
+.form-panel {
+  background: var(--white);
+  padding: 60px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tabs {
+  display: flex;
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 36px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--slate);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-section { display: none; }
+.form-section.active { display: block; animation: fadeSlide 0.3s ease; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.form-subtitle {
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+  opacity: 0.7;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(74,124,111,0.12);
+}
+
+.field input.error { border-color: var(--error); }
+
+.error-msg {
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 4px;
+  display: none;
+}
+
+.error-msg.show { display: block; }
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  border: none;
+  border-radius: 10px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+.submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,103,74,0.4); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.admin-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+.admin-link a {
+  color: var(--sage);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-link a:hover { text-decoration: underline; }
+
+.toast {
+  position: fixed;
+  top: 24px; right: 24px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 9999;
+  transform: translateX(200%);
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+  max-width: 340px;
+}
+
+.toast.show { transform: translateX(0); }
+.toast.success { background: #1a5c4a; color: white; }
+.toast.error   { background: #8b2020; color: white; }
+
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .wrapper { grid-template-columns: 1fr; width: 95vw; min-height: auto; }
+  .brand-panel { padding: 36px 28px; min-height: 200px; }
+  .brand-tagline h2 { font-size: 1.8rem; }
+  .brand-features { display: none; }
+  .form-panel { padding: 36px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- Brand Panel -->
+  <div class="brand-panel">
+    <div class="brand-logo">Easy<span>Stay</span></div>
+    <div class="brand-tagline">
+      <h2>Your home away from home.</h2>
+      <p>Premium PG accommodations across Bangalore's top neighborhoods. Comfort, community, convenience.</p>
+    </div>
+    <div class="brand-features">
+      <div class="feature-pill"><span>📶</span> High-speed WiFi included</div>
+      <div class="feature-pill"><span>🍛</span> Home-cooked meals daily</div>
+      <div class="feature-pill"><span>🔐</span> 24/7 Security & CCTV</div>
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div class="form-panel">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-section" class="form-section active">
+      <h2 class="form-title">Welcome back</h2>
+      <p class="form-subtitle">Sign in to manage your bookings</p>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+        <div class="error-msg" id="login-email-err">Please enter a valid email.</div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+        <div class="error-msg" id="login-pass-err">Password is required.</div>
+      </div>
+      <button class="submit-btn" id="login-btn" onclick="handleLogin()">Sign In</button>
+      <div class="admin-link">Admin? <a href="admin.html">Go to Admin Login →</a></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-section" class="form-section">
+      <h2 class="form-title">Create account</h2>
+      <p class="form-subtitle">Join thousands of happy residents</p>
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Rahul Sharma">
+        <div class="error-msg" id="reg-name-err">Name is required.</div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+        <div class="error-msg" id="reg-email-err">Please enter a valid email.</div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="reg-pass" placeholder="Min. 6 characters">
+        <div class="error-msg" id="reg-pass-err">Password must be at least 6 characters.</div>
+      </div>
+      <button class="submit-btn" id="reg-btn" onclick="handleRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8082/api';
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  document.getElementById('login-section').classList.toggle('active', tab==='login');
+  document.getElementById('register-section').classList.toggle('active', tab==='register');
+}
+
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.innerHTML = loading ? '<span class="spinner"></span>Please wait...' : btn.dataset.original;
+}
+
+async function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  let valid = true;
+
+  document.getElementById('login-email-err').classList.remove('show');
+  document.getElementById('login-pass-err').classList.remove('show');
+  document.getElementById('login-email').classList.remove('error');
+  document.getElementById('login-pass').classList.remove('error');
+
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    document.getElementById('login-email-err').classList.add('show');
+    document.getElementById('login-email').classList.add('error');
+    valid = false;
+  }
+  if (!pass) {
+    document.getElementById('login-pass-err').classList.add('show');
+    document.getElementById('login-pass').classList.add('error');
+    valid = false;
+  }
+  if (!valid) return;
+
+  const btn = document.getElementById('login-btn');
+  btn.dataset.original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Signing in...';
+
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('userEmail', email);
+      showToast('Welcome back! Redirecting…');
+      setTimeout(() => window.location.href = 'blackbox.html', 1200);
+    } else {
+      showToast(data.message || 'Invalid credentials. Please try again.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = 'Sign In';
+    }
+  } catch (e) {
+    showToast('Server unavailable. Check your connection.', 'error');
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In';
+  }
+}
+
+async function handleRegister() {
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-pass').value;
+  let valid = true;
+
+  ['reg-name-err','reg-email-err','reg-pass-err'].forEach(id => document.getElementById(id).classList.remove('show'));
+  ['reg-name','reg-email','reg-pass'].forEach(id => document.getElementById(id).classList.remove('error'));
+
+  if (!name) { document.getElementById('reg-name-err').classList.add('show'); document.getElementById('reg-name').classList.add('error'); valid = false; }
+  if (!/\S+@\S+\.\S+/.test(email)) { document.getElementById('reg-email-err').classList.add('show'); document.getElementById('reg-email').classList.add('error'); valid = false; }
+  if (pass.length < 6) { document.getElementById('reg-pass-err').classList.add('show'); document.getElementById('reg-pass').classList.add('error'); valid = false; }
+  if (!valid) return;
+
+  const btn = document.getElementById('reg-btn');
+  btn.dataset.original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Creating account...';
+
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password: pass })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      showToast('Account created! Please sign in.');
+      switchTab('login');
+      document.getElementById('login-email').value = email;
+    } else {
+      showToast(data.message || 'Registration failed. Try again.', 'error');
+    }
+  } catch (e) {
+    showToast('Server unavailable. Check your connection.', 'error');
+  }
+  btn.disabled = false;
+  btn.innerHTML = 'Create Account';
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('login-section').classList.contains('active')) handleLogin();
+    else handleRegister();
+  }
+});
+</script>
+</body>
+</html>

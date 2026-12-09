@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f1a;
+  --panel: #13131f;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.07);
+  --border-solid: rgba(255,255,255,0.1);
+  --gold: #d4a853;
+  --gold-dim: rgba(212,168,83,0.15);
+  --white: #ffffff;
+  --muted: rgba(255,255,255,0.4);
+  --muted2: rgba(255,255,255,0.6);
+  --success-bg: rgba(45,122,95,0.2);
+  --success-fg: #6ddfb2;
+  --success-bd: rgba(45,122,95,0.4);
+  --danger-bg: rgba(139,32,32,0.2);
+  --danger-fg: #f08080;
+  --danger-bd: rgba(139,32,32,0.4);
+  --warn-bg: rgba(122,90,26,0.2);
+  --warn-fg: #f0c060;
+  --warn-bd: rgba(122,90,26,0.4);
+  --blue-line: #4a7cdf;
+  --green-line: #4a9a7a;
+  --red-line: #e05252;
+  --purple-line: #8a6adf;
+  --orange-line: #df8a4a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  min-height: 100vh;
+  color: var(--white);
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212,168,83,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* ── LOGIN ───────────────────────────────────────────────────────────────── */
+#admin-login {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.login-card {
+  width:420px; max-width:95vw;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-solid);
+  border-radius:20px; padding:52px 44px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 32px 80px rgba(0,0,0,0.6);
+  animation: cardIn 0.7s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+.admin-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--gold-dim);
+  border:1px solid rgba(212,168,83,0.3);
+  color:var(--gold);
+  font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  padding:5px 12px; border-radius:50px; margin-bottom:22px;
+}
+
+.login-card h1 {
+  font-family:'Playfair Display',serif;
+  font-size:2.1rem; color:var(--white); margin-bottom:6px;
+}
+.login-card > p { color:var(--muted); font-size:0.88rem; margin-bottom:32px; }
+
+.field { margin-bottom:18px; }
+.field label {
+  display:block; font-size:0.72rem; font-weight:600;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color:rgba(255,255,255,0.35); margin-bottom:7px;
+}
+.field input {
+  width:100%; padding:13px 16px;
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:10px; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:0.95rem;
+  outline:none; transition:0.2s;
+}
+.field input:focus { border-color:var(--gold); background:rgba(255,255,255,0.09); }
+.field input::placeholder { color:rgba(255,255,255,0.2); }
+
+.login-btn {
+  width:100%; padding:14px;
+  background:linear-gradient(135deg,var(--gold),#b88a35);
+  border:none; border-radius:10px;
+  color:var(--ink); font-family:'DM Sans',sans-serif;
+  font-size:1rem; font-weight:700; cursor:pointer;
+  transition:transform 0.15s, box-shadow 0.2s; margin-top:6px;
+}
+.login-btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(212,168,83,0.4); }
+.login-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.back-link {
+  text-align:center; margin-top:18px;
+  font-size:0.84rem; color:var(--muted);
+}
+.back-link a { color:rgba(255,255,255,0.5); text-decoration:none; }
+.back-link a:hover { color:var(--white); }
+
+/* ── DASHBOARD ───────────────────────────────────────────────────────────── */
+#admin-dashboard { display:none; min-height:100vh; flex-direction:column; }
+
+/* Header */
+.dash-header {
+  background:rgba(255,255,255,0.02);
+  border-bottom:1px solid var(--border);
+  padding:0 36px; height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(12px);
+}
+.dash-logo {
+  font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--white);
+}
+.dash-logo .admin-tag {
+  font-family:'DM Sans',sans-serif; font-size:0.78rem;
+  color:var(--gold); font-weight:600; margin-left:8px;
+  background:var(--gold-dim); padding:3px 9px; border-radius:50px;
+}
+.dash-right { display:flex; align-items:center; gap:12px; }
+.dash-email { font-size:0.82rem; color:var(--muted); }
+.dash-logout {
+  padding:7px 16px;
+  background:rgba(255,255,255,0.05); border:1px solid var(--border-solid);
+  border-radius:7px; color:rgba(255,255,255,0.6);
+  font-family:'DM Sans',sans-serif; font-size:0.82rem; cursor:pointer; transition:0.2s;
+  text-decoration:none;
+}
+.dash-logout:hover { background:rgba(255,255,255,0.09); color:var(--white); }
+
+/* Body */
+.dash-body { padding:32px 36px; max-width:1300px; margin:0 auto; width:100%; }
+
+/* Stats Row */
+.stats-row {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px; margin-bottom:32px;
+}
+@media(max-width:1100px){ .stats-row{ grid-template-columns:repeat(3,1fr); } }
+@media(max-width:700px) { .stats-row{ grid-template-columns:repeat(2,1fr); } }
+
+.stat-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:22px 20px; position:relative; overflow:hidden;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+}
+.stat-card.blue::before   { background:linear-gradient(90deg,var(--blue-line),transparent); }
+.stat-card.green::before  { background:linear-gradient(90deg,var(--green-line),transparent); }
+.stat-card.red::before    { background:linear-gradient(90deg,var(--red-line),transparent); }
+.stat-card.purple::before { background:linear-gradient(90deg,var(--purple-line),transparent); }
+.stat-card.orange::before { background:linear-gradient(90deg,var(--orange-line),transparent); }
+
+.stat-num {
+  font-family:'Playfair Display',serif; font-size:2.4rem;
+  color:var(--white); line-height:1; margin-bottom:5px;
+}
+.stat-label { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); }
+
+/* Tab Bar */
+.tab-bar {
+  display:flex; gap:4px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:12px; padding:5px; margin-bottom:28px;
+}
+.tab-btn {
+  flex:1; padding:11px 16px; border:none;
+  background:transparent; border-radius:8px;
+  color:var(--muted2); font-family:'DM Sans',sans-serif;
+  font-size:0.88rem; font-weight:500; cursor:pointer; transition:0.2s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.tab-btn:hover { background:rgba(255,255,255,0.04); color:var(--white); }
+.tab-btn.active {
+  background:linear-gradient(135deg,var(--gold),#b88a35);
+  color:var(--ink); font-weight:700;
+}
+.tab-btn .tab-icon { font-size:1rem; }
+
+/* Section title */
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem; color:var(--white);
+  margin-bottom:18px; display:flex; align-items:center; gap:12px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* Table */
+.table-wrap {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+}
+table { width:100%; border-collapse:collapse; }
+thead tr { background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); }
+th {
+  padding:13px 20px; text-align:left;
+  font-size:0.7rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--muted);
+}
+td {
+  padding:14px 20px; font-size:0.87rem;
+  color:rgba(255,255,255,0.72);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  vertical-align:middle;
+}
+tr:last-child td { border-bottom:none; }
+tbody tr:hover td { background:rgba(255,255,255,0.02); }
+
+.empty-row td { text-align:center; color:var(--muted); padding:48px; }
+
+/* Badges */
+.badge {
+  display:inline-block; padding:3px 10px;
+  border-radius:50px; font-size:0.73rem; font-weight:600;
+}
+.badge.confirmed { background:var(--success-bg); color:var(--success-fg); border:1px solid var(--success-bd); }
+.badge.cancelled { background:var(--danger-bg);  color:var(--danger-fg);  border:1px solid var(--danger-bd); }
+.badge.pending   { background:var(--warn-bg);    color:var(--warn-fg);    border:1px solid var(--warn-bd); }
+.badge.admin     { background:rgba(212,168,83,0.15); color:var(--gold); border:1px solid rgba(212,168,83,0.3); }
+.badge.user      { background:rgba(74,124,223,0.15); color:#8ab0f0; border:1px solid rgba(74,124,223,0.3); }
+
+.cancel-btn {
+  padding:5px 12px;
+  background:var(--danger-bg); border:1px solid var(--danger-bd);
+  border-radius:6px; color:var(--danger-fg);
+  font-family:'DM Sans',sans-serif; font-size:0.76rem; cursor:pointer; transition:0.2s;
+}
+.cancel-btn:hover { background:rgba(139,32,32,0.4); }
+
+code {
+  background:rgba(255,255,255,0.07);
+  padding:2px 8px; border-radius:5px; font-size:0.78rem;
+}
+
+/* Tabs content */
+.tab-content { display:none; }
+.tab-content.active { display:block; animation:fadeTab 0.25s ease; }
+@keyframes fadeTab { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* Toast */
+.toast {
+  position:fixed; top:70px; right:24px;
+  padding:12px 20px; border-radius:10px;
+  font-size:0.87rem; font-weight:500; z-index:9999;
+  transform:translateX(200%);
+  transition:transform 0.4s cubic-bezier(.16,1,.3,1);
+}
+.toast.show { transform:translateX(0); }
+.toast.success { background:#1a5c4a; color:white; }
+.toast.error   { background:#8b2020; color:white; }
+
+.spinner {
+  display:inline-block; width:13px; height:13px;
+  border:2px solid rgba(0,0,0,0.2); border-top-color:var(--ink);
+  border-radius:50%; animation:spin 0.6s linear infinite;
+  vertical-align:middle; margin-right:7px;
+}
+@keyframes spin { to{ transform:rotate(360deg); } }
+
+/* Search */
+.search-bar {
+  width:100%; padding:11px 16px; margin-bottom:16px;
+  background:rgba(255,255,255,0.05); border:1px solid var(--border-solid);
+  border-radius:10px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.9rem;
+  outline:none; transition:0.2s;
+}
+.search-bar:focus { border-color:var(--gold); background:rgba(255,255,255,0.08); }
+.search-bar::placeholder { color:rgba(255,255,255,0.25); }
+.confirm-btn {
+  padding: 5px 12px;
+  background: rgba(45,122,95,0.3);
+  border: 1px solid rgba(45,122,95,0.5);
+  border-radius: 6px;
+  color: #6ddfb2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.confirm-btn:hover { background: rgba(45,122,95,0.5); }
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN ─────────────────────────────────────────────────────────────── -->
+<div id="admin-login">
+  <div class="login-card">
+    <div class="admin-badge">⚡ Admin Portal</div>
+    <h1>Admin Access</h1>
+    <p>Restricted area — authorized personnel only</p>
+
+    <div class="field">
+      <label>Admin Email</label>
+      <input type="email" id="a-email" placeholder="admin@easystay.com">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="a-pass" placeholder="••••••••">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="handleLogin()">Access Dashboard</button>
+    <div class="back-link"><a href="login.html">← Back to User Login</a></div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ──────────────────────────────────────────────────────────── -->
+<div id="admin-dashboard">
+
+  <div class="dash-header">
+    <div class="dash-logo">
+      EasyStay <span class="admin-tag">Admin</span>
+    </div>
+    <div class="dash-right">
+      <span class="dash-email" id="dash-email-display">—</span>
+      <a class="dash-logout" href="login.html" onclick="doLogout()">Sign Out</a>
+    </div>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card blue">
+        <div class="stat-num" id="st-total">—</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num" id="st-confirmed">—</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num" id="st-cancelled">—</div>
+        <div class="stat-label">Cancelled</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-num" id="st-pending">—</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-num" id="st-users">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('bookings')" id="tab-bookings">
+        <span class="tab-icon">📋</span> Bookings
+      </button>
+      <button class="tab-btn" onclick="switchTab('users')" id="tab-users">
+        <span class="tab-icon">👥</span> Users
+      </button>
+      <button class="tab-btn" onclick="switchTab('tickets')" id="tab-tickets">
+        <span class="tab-icon">🎫</span> Support Tickets
+      </button>
+    </div>
+
+    <!-- ── BOOKINGS TAB ── -->
+    <div class="tab-content active" id="content-bookings">
+      <h2 class="section-title">All Bookings</h2>
+      <input class="search-bar" id="search-bookings" placeholder="Search by name, city, booking ID…" oninput="filterBookings()">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>City</th>
+              <th>Duration</th>
+              <th>Sharing</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr class="empty-row"><td colspan="8">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── USERS TAB ── -->
+    <div class="tab-content" id="content-users">
+      <h2 class="section-title">All Users</h2>
+      <input class="search-bar" id="search-users" placeholder="Search by name or email…" oninput="filterUsers()">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr class="empty-row"><td colspan="4">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── TICKETS TAB ── -->
+    <div class="tab-content" id="content-tickets">
+      <h2 class="section-title">Support Tickets</h2>
+      <input class="search-bar" id="search-tickets" placeholder="Search by name, email, category…" oninput="filterTickets()">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Category</th>
+              <th>Message</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-tbody">
+            <tr class="empty-row"><td colspan="6">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /dash-body -->
+</div><!-- /admin-dashboard -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8082/api';
+
+// ── Raw data caches ───────────────────────────────────────────────────────────
+let allBookings = [];
+let allUsers    = [];
+let allTickets  = [];
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Login ─────────────────────────────────────────────────────────────────────
+async function handleLogin() {
+  const email = document.getElementById('a-email').value.trim();
+  const pass  = document.getElementById('a-pass').value;
+
+  if (!email || !pass) { showToast('Fill in all fields.', 'error'); return; }
+
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Authenticating…';
+
+  try {
+    const res  = await fetch(`${API}/auth/login`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email, password: pass }),
+    });
+    const data = await res.json();
+
+    if (res.ok && data.role === 'ADMIN') {
+      localStorage.setItem('adminToken', data.token);
+      localStorage.setItem('adminEmail', email);
+      showDashboard(email, data.token);
+    } else if (res.ok) {
+      showToast('Access denied — not an admin account.', 'error');
+      btn.disabled = false; btn.textContent = 'Access Dashboard';
+    } else {
+      showToast(data.message || 'Invalid credentials.', 'error');
+      btn.disabled = false; btn.textContent = 'Access Dashboard';
+    }
+  } catch {
+    showToast('Server unavailable. Check connection.', 'error');
+    btn.disabled = false; btn.textContent = 'Access Dashboard';
+  }
+}
+
+// ── Show dashboard ────────────────────────────────────────────────────────────
+function showDashboard(email, token) {
+  document.getElementById('admin-login').style.display     = 'none';
+  document.getElementById('admin-dashboard').style.display = 'flex';
+  document.getElementById('dash-email-display').textContent = email;
+
+  loadAll(token);
+}
+
+// ── Load everything in parallel ───────────────────────────────────────────────
+async function loadAll(token) {
+  const [statsRes, bookingsRes, usersRes, ticketsRes] = await Promise.allSettled([
+    fetch(`${API}/admin/stats`),
+    fetch(`${API}/admin/bookings`),
+    fetch(`${API}/admin/users`),
+    fetch(`${API}/admin/tickets`),
+  ]);
+
+  // ── Stats ────────────────────────────────────────────────────────────────
+  if (statsRes.status === 'fulfilled' && statsRes.value.ok) {
+    const s = await statsRes.value.json();
+    document.getElementById('st-total').textContent     = s.totalBookings ?? '—';
+    document.getElementById('st-confirmed').textContent = s.confirmed     ?? '—';
+    document.getElementById('st-cancelled').textContent = s.cancelled     ?? '—';
+    document.getElementById('st-pending').textContent   = s.pending       ?? '—';
+    document.getElementById('st-users').textContent     = s.totalUsers    ?? '—';
+  }
+
+  // ── Bookings ─────────────────────────────────────────────────────────────
+  if (bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
+    allBookings = await bookingsRes.value.json();
+    renderBookings(allBookings);
+
+    // Fallback stats from bookings if /stats not available
+    if (!(statsRes.status === 'fulfilled' && statsRes.value.ok)) {
+      document.getElementById('st-total').textContent     = allBookings.length;
+      document.getElementById('st-confirmed').textContent = allBookings.filter(b => b.status === 'CONFIRMED').length;
+      document.getElementById('st-cancelled').textContent = allBookings.filter(b => b.status === 'CANCELLED').length;
+      document.getElementById('st-pending').textContent   = allBookings.filter(b => b.status === 'PENDING').length;
+    }
+  } else {
+    document.getElementById('bookings-tbody').innerHTML =
+      '<tr class="empty-row"><td colspan="8">Failed to load bookings.</td></tr>';
+  }
+
+  // ── Users ─────────────────────────────────────────────────────────────────
+  if (usersRes.status === 'fulfilled' && usersRes.value.ok) {
+    allUsers = await usersRes.value.json();
+    renderUsers(allUsers);
+    // Also update user stat count from actual data if stats didn't load
+    if (!(statsRes.status === 'fulfilled' && statsRes.value.ok)) {
+      document.getElementById('st-users').textContent = allUsers.length;
+    }
+  } else {
+    document.getElementById('users-tbody').innerHTML =
+      '<tr class="empty-row"><td colspan="4">Failed to load users — make sure GET /api/admin/users is implemented.</td></tr>';
+    showToast('Could not load users from server.', 'error');
+  }
+
+  // ── Tickets ──────────────────────────────────────────────────────────────
+  if (ticketsRes.status === 'fulfilled' && ticketsRes.value.ok) {
+    allTickets = await ticketsRes.value.json();
+    renderTickets(allTickets);
+  } else {
+    document.getElementById('tickets-tbody').innerHTML =
+      '<tr class="empty-row"><td colspan="6">No support tickets yet.</td></tr>';
+  }
+}
+
+// ── Render bookings table ─────────────────────────────────────────────────────
+function renderBookings(data) {
+  const tbody = document.getElementById('bookings-tbody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="8">No bookings found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(b => {
+    const status = (b.status || 'PENDING').toUpperCase();
+    const bid    = b.bookingId || b.id || '';
+
+    let btns = '';
+    if (status === 'PENDING') {
+      btns = `
+        <div style="display:flex;gap:6px;">
+          <button class="confirm-btn" onclick="confirmBooking('${bid}')">✓ Confirm</button>
+          <button class="cancel-btn"  onclick="cancelBooking('${bid}')">✗ Cancel</button>
+        </div>`;
+    } else if (status === 'CONFIRMED') {
+      btns = `<button class="cancel-btn" onclick="cancelBooking('${bid}')">✗ Cancel</button>`;
+    } else {
+      btns = '<span style="color:var(--muted);font-size:0.8rem;">Cancelled</span>';
+    }
+
+    return `
+      <tr>
+        <td><code>${bid}</code></td>
+        <td>${esc(b.userName  || b.name  || '—')}</td>
+        <td>${esc(b.userEmail || b.email || '—')}</td>
+        <td>${esc(b.city      || '—')}</td>
+        <td>${esc(b.duration  || '—')}</td>
+        <td>${esc(b.sharingType || b.sharing || '—')}</td>
+        <td><span class="badge ${status.toLowerCase()}">${status}</span></td>
+        <td>${btns}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ── Render users table ────────────────────────────────────────────────────────
+function renderUsers(data) {
+  const tbody = document.getElementById('users-tbody');
+  if (!data || !data.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="4">No registered users found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(u => `
+    <tr>
+      <td><code>${u.id ?? '—'}</code></td>
+      <td>${esc(u.name  || '—')}</td>
+      <td>${esc(u.email || '—')}</td>
+      <td><span class="badge ${(u.role || 'USER').toLowerCase()}">${u.role || 'USER'}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ── Render tickets table ──────────────────────────────────────────────────────
+function renderTickets(data) {
+  const tbody = document.getElementById('tickets-tbody');
+  if (!data || !data.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="6">No support tickets yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(t => `
+    <tr>
+      <td><code>${t.id ?? '—'}</code></td>
+      <td>${esc(t.name     || '—')}</td>
+      <td>${esc(t.email    || '—')}</td>
+      <td>${esc(t.category || 'General')}</td>
+      <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+          title="${esc(t.message || '')}">${esc(t.message || '—')}</td>
+      <td><span class="badge ${(t.ticketStatus || 'OPEN').toLowerCase() === 'open' ? 'confirmed' : 'pending'}">${t.ticketStatus || 'OPEN'}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ── Search filters ────────────────────────────────────────────────────────────
+function filterBookings() {
+  const q = document.getElementById('search-bookings').value.toLowerCase();
+  const filtered = allBookings.filter(b =>
+    (b.bookingId || '').toLowerCase().includes(q) ||
+    (b.userName  || '').toLowerCase().includes(q) ||
+    (b.userEmail || '').toLowerCase().includes(q) ||
+    (b.city      || '').toLowerCase().includes(q)
+  );
+  renderBookings(filtered);
+}
+
+function filterUsers() {
+  const q = document.getElementById('search-users').value.toLowerCase();
+  const filtered = allUsers.filter(u =>
+    (u.name  || '').toLowerCase().includes(q) ||
+    (u.email || '').toLowerCase().includes(q) ||
+    (u.role  || '').toLowerCase().includes(q)
+  );
+  renderUsers(filtered);
+}
+
+function filterTickets() {
+  const q = document.getElementById('search-tickets').value.toLowerCase();
+  const filtered = allTickets.filter(t =>
+    (t.name     || '').toLowerCase().includes(q) ||
+    (t.email    || '').toLowerCase().includes(q) ||
+    (t.category || '').toLowerCase().includes(q) ||
+    (t.message  || '').toLowerCase().includes(q)
+  );
+  renderTickets(filtered);
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(name) {
+  ['bookings','users','tickets'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('active',     t === name);
+    document.getElementById(`content-${t}`).classList.toggle('active', t === name);
+  });
+}
+
+// ── Confirm booking ────────────────────────────────────────────────────────────
+async function confirmBooking(id) {
+  if (!confirm(`Confirm this booking?`)) return;
+  try {
+    const res = await fetch(`${API}/bookings/${id}/confirm`, {
+      method: 'PUT'
+    });
+    // Update status locally immediately
+    allBookings = allBookings.map(b =>
+      (b.bookingId === id || String(b.id) === String(id))
+        ? { ...b, status: 'CONFIRMED' }
+        : b
+    );
+    renderBookings(allBookings);
+    updateStats();
+    showToast('Booking confirmed successfully! ✓');
+  } catch {
+    showToast('Error confirming booking.', 'error');
+  }
+}
+// ── Logout ────────────────────────────────────────────────────────────────────
+function doLogout() {
+  localStorage.removeItem('adminToken');
+  localStorage.removeItem('adminEmail');
+}
+
+// ── Escape HTML ───────────────────────────────────────────────────────────────
+function esc(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+// ── Auto-restore session ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const token = localStorage.getItem('adminToken');
+  const email = localStorage.getItem('adminEmail');
+  if (token && email) {
+    showDashboard(email, token);
+  }
+});
+
+// Enter key login
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' &&
+      document.getElementById('admin-login').style.display !== 'none') {
+    handleLogin();
+  }
+});
+</script>
+</body>
+</html>

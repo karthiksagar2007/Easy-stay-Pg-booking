@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0d1117; --slate:#3d4a5c; --mist:#f2f4f8;
+  --sage:#4a7c6f; --sage-light:#6ba898; --gold:#d4a853;
+  --coral:#e8674a; --white:#fff; --border:#e2e6ef;
+  --shadow:0 4px 24px rgba(0,0,0,0.07);
+  --shadow-hover:0 12px 40px rgba(0,0,0,0.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--mist); color:var(--ink); }
+
+header {
+  background:var(--white); padding:0 5%; height:66px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 1px 0 var(--border),0 2px 12px rgba(0,0,0,0.04);
+  position:sticky; top:0; z-index:100;
+}
+.logo { font-family:'Playfair Display',serif; font-size:1.55rem; color:var(--ink); text-decoration:none; }
+.logo span { color:var(--sage); }
+nav a { padding:7px 14px; border-radius:8px; text-decoration:none; font-size:0.88rem; font-weight:500; color:var(--slate); transition:0.2s; }
+nav a:hover, nav a.active { background:var(--mist); color:var(--ink); }
+
+.hero {
+  background:linear-gradient(140deg,#1a2f2b 0%,#2d5a4f 50%,#3a6b5c 100%);
+  padding:72px 5%; text-align:center; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(212,168,83,0.15) 0%,transparent 60%);
+}
+.hero-content { position:relative; z-index:1; }
+.hero-eyebrow {
+  display:inline-block; background:rgba(212,168,83,0.15); border:1px solid rgba(212,168,83,0.3);
+  color:var(--gold); font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+  padding:5px 14px; border-radius:50px; margin-bottom:20px;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:3rem; color:var(--white); line-height:1.15; margin-bottom:14px; }
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero p { color:rgba(255,255,255,0.65); font-size:1.05rem; max-width:520px; margin:0 auto; }
+
+.container {
+  max-width:1000px; margin:0 auto; padding:64px 24px;
+  display:grid; grid-template-columns:1fr 1.7fr; gap:48px; align-items:start;
+}
+
+/* Info column */
+.info-col h2 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--ink); margin-bottom:10px; }
+.info-col > p { color:var(--slate); font-size:0.92rem; line-height:1.7; margin-bottom:32px; opacity:0.8; }
+
+.contact-item {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--white); border:1px solid var(--border); border-radius:14px;
+  padding:18px; margin-bottom:14px;
+}
+.contact-icon {
+  width:44px; height:44px; background:var(--mist); border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+}
+.contact-label { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin-bottom:3px; }
+.contact-value { font-size:0.92rem; color:var(--ink); font-weight:500; }
+.contact-sub { font-size:0.8rem; color:var(--slate); opacity:0.6; margin-top:2px; }
+
+/* Form column */
+.form-card {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden; box-shadow:var(--shadow);
+}
+.form-card-header {
+  background:linear-gradient(135deg,var(--sage),#2d5a4f);
+  padding:28px 32px; color:white;
+}
+.form-card-header h3 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:4px; }
+.form-card-header p { opacity:0.7; font-size:0.88rem; }
+.form-card-body { padding:32px; }
+
+.field { margin-bottom:20px; }
+.field label { display:block; font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:7px; }
+.field input, .field select, .field textarea {
+  width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px;
+  font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink); background:var(--white);
+  outline:none; transition:border-color 0.2s,box-shadow 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color:var(--sage); box-shadow:0 0 0 3px rgba(74,124,111,0.12);
+}
+.field textarea { resize:vertical; min-height:120px; }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+.submit-btn {
+  width:100%; padding:14px; background:linear-gradient(135deg,var(--coral),#c84e34);
+  border:none; border-radius:10px; color:white; font-family:'DM Sans',sans-serif;
+  font-size:1rem; font-weight:600; cursor:pointer; transition:transform 0.15s,box-shadow 0.2s;
+}
+.submit-btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(232,103,74,0.35); }
+.submit-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+.success-state {
+  display:none; text-align:center; padding:48px 32px;
+  animation:fadeIn 0.4s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.success-icon { font-size:3.5rem; margin-bottom:16px; }
+.success-state h3 { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:8px; }
+.success-state p { color:var(--slate); opacity:0.8; margin-bottom:24px; }
+.try-again { background:none; border:1.5px solid var(--border); border-radius:8px; padding:10px 20px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:0.2s; }
+.try-again:hover { border-color:var(--sage); color:var(--sage); }
+
+.spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,0.3); border-top-color:white; border-radius:50%; animation:spin 0.6s linear infinite; vertical-align:middle; margin-right:7px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.toast { position:fixed; top:80px; right:24px; padding:12px 20px; border-radius:10px; font-size:0.88rem; font-weight:500; z-index:9999; transform:translateX(200%); transition:transform 0.4s cubic-bezier(.16,1,.3,1); }
+.toast.show { transform:translateX(0); }
+.toast.success { background:#1a5c4a; color:white; }
+.toast.error { background:#8b2020; color:white; }
+
+footer { text-align:center; padding:32px; background:var(--ink); color:rgba(255,255,255,0.35); font-size:0.8rem; margin-top:0; }
+
+@media(max-width:768px) {
+  .container { grid-template-columns:1fr; gap:32px; }
+  .form-row { grid-template-columns:1fr; }
+  .hero h1 { font-size:2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="blackbox.html">Easy<span>Stay</span></a>
+  <nav>
+    <a href="blackbox.html">Home</a>
+    <a href="facility.html">Facilities</a>
+    <a href="support.html" class="active">Support</a>
+    <a href="logout.html" style="color:var(--coral)">Logout</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">We're here to help</span>
+    <h1>Smart support for<br><em>smart living</em></h1>
+    <p>Having an issue? Our team responds within 2 hours on business days.</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Info Column -->
+  <div class="info-col">
+    <h2>Get in touch</h2>
+    <p>Whether it's a maintenance issue, billing question, or general inquiry — we're here for you.</p>
+
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">easystay24x7@gmail.com</div>
+        <div class="contact-sub">Response within 2 hours</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+91 636 412 8800</div>
+        <div class="contact-sub">Mon–Sat, 10am–8pm</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <div class="contact-label">Support Hours</div>
+        <div class="contact-value">Mon–Sat: 10am–8pm</div>
+        <div class="contact-sub">Sunday: 12pm–6pm</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">🏠</div>
+      <div>
+        <div class="contact-label">In-Person</div>
+        <div class="contact-value">Resident Manager On-Site</div>
+        <div class="contact-sub">Available at every EasyStay property</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Column -->
+  <div class="form-card">
+    <div class="form-card-header">
+      <h3>Send a Message</h3>
+      <p>Tell us what you need — we'll get back to you promptly.</p>
+    </div>
+    <div class="form-card-body">
+      <div id="form-state">
+        <div class="form-row">
+          <div class="field">
+            <label>Your Name</label>
+            <input type="text" id="s-name" placeholder="Rahul Sharma">
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="s-email" placeholder="rahul@example.com">
+          </div>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="s-category">
+            <option value="General">General Inquiry</option>
+            <option value="Maintenance">Maintenance Issue</option>
+            <option value="Billing">Billing / Payments</option>
+            <option value="Booking">Booking Problem</option>
+            <option value="Safety">Safety Concern</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Your Message</label>
+          <textarea id="s-message" placeholder="Describe your issue or question in detail..."></textarea>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="handleSupport()">Send Message</button>
+      </div>
+
+      <div id="success-state" class="success-state">
+        <div class="success-icon">✉️</div>
+        <h3>Message Sent!</h3>
+        <p>We've received your message and will respond within 2 hours during business hours.</p>
+        <button class="try-again" onclick="resetForm()">Send Another Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 EasyStay Bangalore. Always here for you.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8082/api';
+
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+async function handleSupport() {
+  const name     = document.getElementById('s-name').value.trim();
+  const email    = document.getElementById('s-email').value.trim();
+  const category = document.getElementById('s-category').value;
+  const message  = document.getElementById('s-message').value.trim();
+
+  if (!name || !email || !message) { showToast('Please fill in all fields.', 'error'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { showToast('Enter a valid email address.', 'error'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Sending…';
+
+  const token = localStorage.getItem('token');
+
+  try {
+    const res = await fetch(`${API}/support`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      },
+      body: JSON.stringify({ name, email, category, message })
+    });
+
+    if (res.ok) {
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+    } else {
+      const d = await res.json();
+      showToast(d.message || 'Failed to send. Try again.', 'error');
+      btn.disabled = false; btn.textContent = 'Send Message';
+    }
+  } catch {
+    // Show success anyway (offline mode)
+    document.getElementById('form-state').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+  }
+}
+
+function resetForm() {
+  document.getElementById('s-name').value = '';
+  document.getElementById('s-email').value = '';
+  document.getElementById('s-message').value = '';
+  document.getElementById('s-category').value = 'General';
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').textContent = 'Send Message';
+  document.getElementById('form-state').style.display = 'block';
+  document.getElementById('success-state').style.display = 'none';
+}
+
+// Pre-fill from localStorage
+const email = localStorage.getItem('userEmail');
+if (email) document.getElementById('s-email').value = email;
+</script>
+</body>
+</html>

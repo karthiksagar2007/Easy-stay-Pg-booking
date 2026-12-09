@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Signing Out</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0f0f1a; --slate:#3d3d5c; --sage:#4a7c6f; --gold:#d4a853;
+  --coral:#e8674a; --white:#fff; --border:rgba(255,255,255,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'DM Sans',sans-serif; background:var(--ink); min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+}
+body::before {
+  content:''; position:fixed; inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(74,124,111,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.card {
+  position:relative; z-index:1;
+  width:420px; max-width:95vw;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:24px; padding:52px 44px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 32px 80px rgba(0,0,0,0.6);
+  text-align:center;
+  animation:cardIn 0.7s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+.logout-ring {
+  width:80px; height:80px; margin:0 auto 24px;
+  background:linear-gradient(135deg,rgba(232,103,74,0.2),rgba(200,78,52,0.3));
+  border:2px solid rgba(232,103,74,0.3); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem;
+}
+.logo { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--white); margin-bottom:28px; }
+.logo span { color:var(--sage); }
+h1 { font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--white); margin-bottom:10px; }
+p { color:rgba(255,255,255,0.5); font-size:0.92rem; line-height:1.6; margin-bottom:36px; }
+
+.btns { display:flex; flex-direction:column; gap:12px; }
+.btn-confirm {
+  padding:14px; background:linear-gradient(135deg,var(--coral),#c84e34);
+  border:none; border-radius:10px; color:white;
+  font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600;
+  cursor:pointer; transition:transform 0.15s,box-shadow 0.2s; text-decoration:none; display:block;
+}
+.btn-confirm:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(232,103,74,0.4); }
+
+.btn-stay {
+  padding:14px; background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1); border-radius:10px; color:rgba(255,255,255,0.7);
+  font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:500;
+  cursor:pointer; transition:0.2s; text-decoration:none; display:block;
+}
+.btn-stay:hover { background:rgba(255,255,255,0.09); color:white; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Easy<span>Stay</span></div>
+  <div class="logout-ring">👋</div>
+  <h1>See you soon!</h1>
+  <p>Are you sure you want to sign out? You'll need to log in again to access your bookings.</p>
+  <div class="btns">
+    <a href="login.html" class="btn-confirm" id="confirm-btn">Yes, Sign Out</a>
+    <a href="blackbox.html" class="btn-stay">Stay Logged In</a>
+  </div>
+</div>
+
+<script>
+document.getElementById('confirm-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem('token');
+  localStorage.removeItem('userEmail');
+  sessionStorage.clear();
+  setTimeout(() => window.location.href = 'login.html', 100);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') window.location.href = 'blackbox.html';
+});
+</script>
+</body>
+</html>

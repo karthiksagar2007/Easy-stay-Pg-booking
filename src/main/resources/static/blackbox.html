@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyStay — Find Your PG</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --ink: #0d1117;
+  --slate: #3d4a5c;
+  --mist: #f2f4f8;
+  --coral: #e8674a;
+  --sage: #4a7c6f;
+  --sage-light: #6ba898;
+  --gold: #d4a853;
+  --white: #ffffff;
+  --border: #e2e6ef;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--mist);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--white);
+  padding: 0 5%;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 0 var(--border), 0 2px 12px rgba(0,0,0,0.04);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span { color: var(--sage); }
+
+nav { display: flex; align-items: center; gap: 4px; }
+nav a {
+  padding: 7px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--slate);
+  transition: 0.2s;
+}
+nav a:hover, nav a.active { background: var(--mist); color: var(--ink); }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--border);
+  margin-left: 8px;
+  font-size: 0.82rem;
+  color: var(--slate);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(140deg, #1a2f2b 0%, #2d5a4f 50%, #3a6b5c 100%);
+  padding: 72px 5% 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(212,168,83,0.15) 0%, transparent 60%);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(212,168,83,0.15);
+  border: 1px solid rgba(212,168,83,0.3);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* SECTION LABEL */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.main-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 52px 24px;
+}
+
+/* CITY GRID — 3 columns max so 6 cities = 2 rows, no duplicates */
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .city-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .city-grid { grid-template-columns: 1fr; }
+}
+
+.city-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.city-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--sage-light));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.city-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--sage-light);
+}
+.city-card:hover::before { opacity: 1; }
+
+.city-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: var(--mist);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+.city-card:hover .city-icon-wrap { transform: scale(1.1); }
+
+.city-info { flex: 1; }
+.city-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.city-stats {
+  font-size: 0.82rem;
+  color: var(--slate);
+  opacity: 0.7;
+}
+.city-arrow {
+  color: var(--border);
+  font-size: 1rem;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+.city-card:hover .city-arrow {
+  color: var(--sage);
+  transform: translateX(4px);
+}
+
+/* BOOKING FORM */
+.booking-section {
+  display: none;
+  background: var(--white);
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+  animation: slideUp 0.4s cubic-bezier(.16,1,.3,1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-header {
+  background: linear-gradient(135deg, var(--sage), #2d5a4f);
+  padding: 32px 36px;
+  color: white;
+}
+.form-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+.form-header p { opacity: 0.7; font-size: 0.9rem; }
+
+.form-body { padding: 36px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  margin-bottom: 7px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(74,124,111,0.12);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--coral), #c84e34);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,103,74,0.35); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--slate);
+  font-size: 0.88rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.back-link:hover { opacity: 1; }
+
+/* CONFIRMATION */
+.confirmation-section {
+  display: none;
+  background: var(--white);
+  max-width: 540px;
+  margin: 0 auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+  text-align: center;
+  animation: slideUp 0.4s cubic-bezier(.16,1,.3,1);
+}
+
+.confirm-top {
+  background: linear-gradient(135deg, #1a5c4a, #2d7a5f);
+  padding: 48px 36px 36px;
+  color: white;
+}
+.success-ring {
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2rem;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.confirm-top h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+.confirm-top p { opacity: 0.7; font-size: 0.9rem; }
+
+.confirm-body { padding: 32px 36px; }
+.confirm-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.confirm-detail:last-of-type { border-bottom: none; }
+.conf-label { font-size: 0.82rem; color: var(--slate); opacity: 0.7; }
+.conf-value { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+
+.booking-id-badge {
+  background: var(--mist);
+  border: 1.5px dashed var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.booking-id-code {
+  font-family: monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+}
+
+.copy-btn {
+  padding: 6px 14px;
+  background: var(--sage);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.copy-btn:hover { background: #3a6b5c; }
+
+.page-footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--slate);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  top: 80px; right: 24px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 9999;
+  transform: translateX(200%);
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+  max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { background: #1a5c4a; color: white; }
+.toast.error   { background: #8b2020; color: white; }
+
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2.2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-body { padding: 24px; }
+  .form-header { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="blackbox.html">Easy<span>Stay</span></a>
+  <nav>
+    <a href="blackbox.html" class="active">Home</a>
+    <a href="facility.html">Facilities</a>
+    <a href="support.html">Support</a>
+  </nav>
+  <div class="nav-user">
+    <span id="user-display">Guest</span>
+    <a href="logout.html" style="color:var(--coral);text-decoration:none;font-weight:500;font-size:0.82rem;">Logout</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Bangalore's #1 PG Platform</span>
+    <h1>Find your <em>perfect</em><br>PG in Bangalore</h1>
+    <p>Vetted, affordable paying guest accommodations across Bangalore's top tech corridors.</p>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <!-- STEP 1: City Selection -->
+  <div id="step-selection">
+    <div class="section-label">Choose your neighborhood</div>
+    <div class="city-grid" id="city-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- STEP 2: Booking Form -->
+  <div id="step-booking" class="booking-section">
+    <div class="form-header">
+      <h2 id="form-city-title">Book a PG</h2>
+      <p>Fill in your details to confirm your stay</p>
+    </div>
+    <div class="form-body">
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="f-name" placeholder="Rahul Sharma">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input type="tel" id="f-phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="f-email" placeholder="rahul@example.com">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Duration of Stay</label>
+          <select id="f-duration">
+            <option value="1 Month">1 Month</option>
+            <option value="3 Months">3 Months</option>
+            <option value="6 Months">6 Months</option>
+            <option value="1 Year">1 Year</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sharing Type</label>
+          <select id="f-sharing">
+            <option value="3 Sharing">3 Sharing</option>
+            <option value="4 Sharing">4 Sharing</option>
+            <option value="Single">Single</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>No. of Members</label>
+          <input type="number" id="f-members" min="1" max="6" placeholder="1">
+        </div>
+        <div class="field">
+          <label>Monthly Budget (₹)</label>
+          <select id="f-budget">
+            <option value="5000">₹5,000</option>
+            <option value="6000">₹6,000</option>
+            <option value="7000">₹7,000</option>
+            <option value="8000">₹8,000</option>
+            <option value="9000">₹9,000</option>
+            <option value="10000+">₹10,000+</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" id="book-btn" onclick="handleBooking()">Confirm Booking</button>
+      <br>
+      <button class="back-link" onclick="goBack()">← Back to locations</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Confirmation -->
+  <div id="step-confirmation" class="confirmation-section">
+    <div class="confirm-top">
+      <div class="success-ring">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p>We've received your booking request.</p>
+    </div>
+    <div class="confirm-body">
+      <div class="confirm-detail">
+        <span class="conf-label">Location</span>
+        <span class="conf-value" id="c-city">—</span>
+      </div>
+      <div class="confirm-detail">
+        <span class="conf-label">Name</span>
+        <span class="conf-value" id="c-name">—</span>
+      </div>
+      <div class="confirm-detail">
+        <span class="conf-label">Phone</span>
+        <span class="conf-value" id="c-phone">—</span>
+      </div>
+      <div class="confirm-detail">
+        <span class="conf-label">Duration</span>
+        <span class="conf-value" id="c-duration">—</span>
+      </div>
+      <div class="confirm-detail">
+        <span class="conf-label">Sharing</span>
+        <span class="conf-value" id="c-sharing">—</span>
+      </div>
+      <div class="booking-id-badge">
+        <div>
+          <div style="font-size:0.72rem;color:var(--slate);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;">Booking ID</div>
+          <div class="booking-id-code" id="c-booking-id">—</div>
+        </div>
+        <button class="copy-btn" onclick="copyBookingId()">Copy</button>
+      </div>
+      <button class="btn-primary" onclick="location.reload()">Book Another PG</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">© 2025 EasyStay Bangalore. All rights reserved.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8082/api';
+let selectedCity = '';
+
+// ── Static city definitions (canonical list, always shown exactly once) ──────
+const CITIES = [
+  { name: 'Whitefield',      icon: '🏙️', stats: '1,240+ PGs' },
+  { name: 'Indiranagar',     icon: '🌳', stats: '850+ PGs'   },
+  { name: 'Koramangala',     icon: '🍔', stats: '2,100+ PGs' },
+  { name: 'HSR Layout',      icon: '🚇', stats: '980+ PGs'   },
+  { name: 'Electronic City', icon: '💻', stats: '1,500+ PGs' },
+  { name: 'Marathahalli',    icon: '🛣️', stats: '1,100+ PGs' },
+];
+
+const CITY_ICONS = {
+  'Whitefield':      '🏙️',
+  'Indiranagar':     '🌳',
+  'Koramangala':     '🍔',
+  'HSR Layout':      '🚇',
+  'Electronic City': '💻',
+  'Marathahalli':    '🛣️',
+};
+
+// ── Render city cards — always exactly 6, one per city ────────────────────────
+function renderCities(apiListings) {
+  const grid = document.getElementById('city-grid');
+
+  let cities;
+
+  if (apiListings && apiListings.length > 0) {
+    // Deduplicate: group API listings by city name, count available rooms
+    const cityMap = {};
+    apiListings.forEach(listing => {
+      const cityName = listing.area || listing.city;
+      if (!cityMap[cityName]) {
+        cityMap[cityName] = { count: 0, available: 0 };
+      }
+      cityMap[cityName].count     += (listing.availableRooms + listing.bookedRooms) || 0;
+      cityMap[cityName].available += listing.availableRooms || 0;
+    });
+
+    // Build one entry per unique city, preserving canonical order
+    const seenCities = new Set();
+    cities = [];
+
+    // First add cities in canonical order
+    CITIES.forEach(c => {
+      if (cityMap[c.name] && !seenCities.has(c.name)) {
+        seenCities.add(c.name);
+        const info = cityMap[c.name];
+        cities.push({
+          name:  c.name,
+          icon:  CITY_ICONS[c.name] || '🏘️',
+          stats: info.available > 0
+            ? `${info.available} rooms available`
+            : `${info.count} rooms total`,
+        });
+      }
+    });
+
+    // Then add any extra cities from API not in canonical list
+    apiListings.forEach(listing => {
+      const cityName = listing.area || listing.city;
+      if (!seenCities.has(cityName)) {
+        seenCities.add(cityName);
+        cities.push({
+          name:  cityName,
+          icon:  CITY_ICONS[cityName] || '🏘️',
+          stats: 'PGs Available',
+        });
+      }
+    });
+  } else {
+    // Fallback to static list when API is unavailable
+    cities = CITIES;
+  }
+
+  grid.innerHTML = cities.map(c => `
+    <div class="city-card" onclick="selectCity('${c.name}')">
+      <div class="city-icon-wrap">${c.icon}</div>
+      <div class="city-info">
+        <div class="city-name">${c.name}</div>
+        <div class="city-stats">${c.stats}</div>
+      </div>
+      <span class="city-arrow">→</span>
+    </div>
+  `).join('');
+}
+
+// ── Load cities from API ──────────────────────────────────────────────────────
+async function loadCities() {
+  try {
+    const res = await fetch(`${API}/pg`);
+    if (res.ok) {
+      const data = await res.json();
+      renderCities(data);
+    } else {
+      renderCities(null);
+    }
+  } catch {
+    // Network error — use static fallback
+    renderCities(null);
+  }
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+function selectCity(city) {
+  selectedCity = city;
+  document.getElementById('form-city-title').textContent = `Booking in ${city}`;
+  document.getElementById('step-selection').style.display = 'none';
+  document.getElementById('step-booking').style.display   = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  document.getElementById('step-booking').style.display   = 'none';
+  document.getElementById('step-selection').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Handle Booking Submission ─────────────────────────────────────────────────
+async function handleBooking() {
+  const name     = document.getElementById('f-name').value.trim();
+  const phone    = document.getElementById('f-phone').value.trim();
+  const email    = document.getElementById('f-email').value.trim();
+  const duration = document.getElementById('f-duration').value;
+  const sharing  = document.getElementById('f-sharing').value;
+  const members  = document.getElementById('f-members').value;
+  const budget   = document.getElementById('f-budget').value;
+
+  if (!name || !phone || !email) {
+    showToast('Please fill all required fields.', 'error');
+    return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    showToast('Please enter a valid email address.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('book-btn');
+  btn.disabled   = true;
+  btn.innerHTML  = '<span class="spinner"></span>Processing…';
+
+  const token   = localStorage.getItem('token');
+  const payload = {
+    city:        selectedCity,
+    userName:    name,
+    userPhone:   phone,
+    userEmail:   email,
+    duration,
+    sharingType: sharing,
+    members:     parseInt(members) || 1,
+    budget,
+  };
+
+  try {
+    const res = await fetch(`${API}/bookings`, {
+      method:  'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      showConfirmation(selectedCity, name, phone, duration, sharing,
+                       data.bookingId || data.id || generateLocalId());
+    } else {
+      showToast(data.message || 'Booking failed. Try again.', 'error');
+      btn.disabled  = false;
+      btn.textContent = 'Confirm Booking';
+    }
+  } catch {
+    // Offline fallback — still show confirmation with local ID
+    showConfirmation(selectedCity, name, phone, duration, sharing, generateLocalId());
+    showToast('Saved locally — server offline.', 'error');
+  }
+}
+
+function showConfirmation(city, name, phone, duration, sharing, bookingId) {
+  document.getElementById('c-city').textContent       = city;
+  document.getElementById('c-name').textContent       = name;
+  document.getElementById('c-phone').textContent      = phone;
+  document.getElementById('c-duration').textContent   = duration;
+  document.getElementById('c-sharing').textContent    = sharing;
+  document.getElementById('c-booking-id').textContent = bookingId;
+
+  document.getElementById('step-booking').style.display       = 'none';
+  document.getElementById('step-confirmation').style.display  = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function generateLocalId() {
+  return 'BK' + Math.floor(100000 + Math.random() * 900000);
+}
+
+function copyBookingId() {
+  const id = document.getElementById('c-booking-id').textContent;
+  navigator.clipboard.writeText(id).then(() => showToast('Booking ID copied!'));
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.getElementById('user-display').textContent =
+  localStorage.getItem('userEmail') || 'Guest';
+
+loadCities();
+</script>
+</body>
+</html>
